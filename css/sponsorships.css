@@ -142,11 +142,12 @@
 }
 @media (min-width:920px) {
   .sp-sec { padding:96px 0; }
-  .sp-sec.sp-top { padding:32px 0 40px; }
-  .sp-book { grid-template-columns:1fr 1.12fr 2.2fr; grid-template-rows:auto 1fr; gap:0 24px;
-    grid-template-areas:"head head form" "steps photo form"; align-items:start; }
+  .sp-sec.sp-top { padding:48px 0 72px; }
+  .sp-book { grid-template-columns:1fr 1.06fr; grid-template-rows:auto 1fr; gap:0 56px;
+    grid-template-areas:"head form" "photo form" "steps steps"; align-items:start; }
   .sp-book-head { padding-bottom:0; }
-  .sp-book-photo { margin:10px 0 0; }
+  .sp-book-photo { margin:18px 0 0; width:auto; height:350px; }
+  .sp-top .sp-steps { grid-template-columns:repeat(3,1fr); gap:40px; margin-top:48px; }
   .sp .sp-top h1 { font-size:clamp(3.2rem,5.4vw,4.5rem); }
   .sp-top .sponsor-form { padding:22px 26px; }
   .sp-hero { padding:56px 0 0; }
@@ -169,3 +170,16 @@
   .sp-top fieldset:first-of-type .survey-field:last-of-type { grid-column:1/-1; }
 }
 @media (max-width:480px) { .sp-top .sponsor-form legend { font-size:1.55rem; } .sp-top .sp-direction { font-size:.97rem; } }
+/* Phones: every section uses the same headline size and spacing as the top one */
+@media (max-width:599px) {
+  .sp-sec { padding:44px 0; }
+  .sp h2 { font-size:2.35rem; }
+  .sp-sec.y .sp-eyebrow { font-size:.82rem; letter-spacing:1px; }
+  .sp-lead { font-size:1.06rem; margin-top:12px; }
+  .sp-icons { justify-content:space-between; gap:12px; margin-bottom:24px; }
+  .sp-icons svg { width:44px; }
+  .sp-stats { gap:12px; margin-top:24px; }
+  .sp-stats > div { padding:14px 10px; }
+  .sp-stats dt { font-size:.95rem; }
+  .sp-top .sp-steps { margin-top:28px; }
+}
