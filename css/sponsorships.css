@@ -186,3 +186,17 @@
 }
 /* Narrow phones: keep the question on one line */
 @media (max-width:380px) { .sp .sp-top .sponsor-form .survey-field label { font-size:clamp(.78rem,4.1vw,1rem); } }
+/* Packet download, between the form and the numbers */
+.sp-packet { padding:0 0 48px; }
+.sp-packet-card { display:grid; grid-template-columns:72px 1fr; gap:16px 18px; align-items:center;
+  padding:18px; background:#0b0d12; border:1px solid color-mix(in srgb, var(--a) 45%, #111); border-radius:16px; }
+.sp-packet-card img { width:100%; height:auto; border-radius:8px; border:1px solid #2b2f37; }
+.sp .sp-packet-card h2 { font-size:1.7rem; max-width:none; }
+.sp-packet-card p { color:#d9dce1; line-height:1.45; margin-top:8px; }
+.sp-packet-card .btn { grid-column:1/-1; }
+@media (min-width:760px) {
+  .sp-packet { padding-bottom:64px; }
+  .sp-packet-card { grid-template-columns:88px 1fr auto; gap:28px; padding:20px 28px 20px 20px; }
+  .sp .sp-packet-card h2 { font-size:2.3rem; }
+  .sp-packet-card .btn { grid-column:auto; }
+}
