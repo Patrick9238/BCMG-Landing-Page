@@ -34,7 +34,7 @@ Brand and content rules for this site. **Read before changing logos, photos, or 
 | `patrick-presenting.png` | Patrick gesturing (transparent cutout) | Spare — available for future use |
 | `patrick-profile.png` | Arms-crossed headshot (black bg) | Spare |
 | `patrick-profile-black.png` | Headshot, black bg | Spare |
-| `sponsor-patrick-*.webp` | Patrick in the Fix Orlando hat, cropped from the show ads | Sponsorships pages |
+| `sponsor-patrick-*.webp` | Patrick in the Fix Orlando hat, cropped from their own transparent cutouts | Sponsorships pages |
 | `show-thumbnail.png` | Pre-made blue thumbnail graphic | Not used (has its own background) |
 
 Source of truth for the originals: Google Drive → shared "Pictures" folder

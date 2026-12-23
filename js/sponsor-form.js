@@ -247,6 +247,8 @@
       actions.hidden = true;
       if (progress) progress.hidden = true;
       if (progressCopy) progressCopy.hidden = true;
+      var direction = document.querySelector("[data-form-direction]");
+      if (direction) direction.hidden = true;
       status.textContent = "";
       booking.hidden = false;
       openBooking(config, payload, "#sponsor-cal");

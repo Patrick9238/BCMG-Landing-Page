@@ -30,9 +30,10 @@
 
 .sp-split { display:grid; gap:32px; align-items:center; }
 .sp-split > * { min-width:0; }
-.sp-photo { width:100%; height:auto;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent), linear-gradient(transparent,#000 12%,#000 86%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent), linear-gradient(transparent,#000 12%,#000 86%,transparent);
+/* Patrick's own transparent cutouts. Only the desk edge is faded into the background. */
+.sp-photo { width:100%; max-width:560px; height:auto; justify-self:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent), linear-gradient(#000 80%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent), linear-gradient(#000 80%,transparent);
   -webkit-mask-composite:source-in; mask-composite:intersect; }
 
 .sp-icons { display:flex; gap:clamp(16px,4vw,34px); margin-bottom:34px; }
@@ -98,7 +99,27 @@
 .sp-level .sp-fine { font-size:.82rem; margin:14px 0 20px; }
 .sp-level .btn { margin-top:auto; padding-left:12px; padding-right:12px; }
 
-.sp-book { align-items:start; }
+/* The form is the first thing on the page. Keep this block compact so it shows without scrolling. */
+.sp-sec.sp-top { padding:20px 0 48px; }
+.sp-book { display:grid; grid-template-columns:1fr minmax(0,128px); gap:0 8px;
+  grid-template-areas:"head photo" "form form" "steps steps"; align-items:end; }
+.sp-book-head { grid-area:head; padding-bottom:14px; }
+.sp-book-photo { grid-area:photo; margin-bottom:-6px; }
+.sp-book #book { grid-area:form; position:relative; }
+.sp-book-steps { grid-area:steps; }
+.sp-book > * { min-width:0; }
+.sp .sp-top h1 { font-size:2.35rem; }
+.sp-top .sp-steps { margin-top:14px; }
+.sp-direction { color:#d9dce1; line-height:1.4; margin-bottom:12px; }
+.sp-direction b { color:var(--a); }
+.sp-top .sponsor-form { padding:16px 18px; }
+.sp-top .sponsor-form progress { margin-bottom:14px; }
+.sp-top .sponsor-form legend { margin-bottom:12px; font-size:1.8rem; }
+.sp-top .sponsor-form .survey-field { gap:5px; margin-bottom:12px; }
+.sp-top .sponsor-form .survey-field label { line-height:1.35; }
+.sp-top .sponsor-form input { min-height:46px !important; padding:10px 13px !important; }
+.sp-top .sponsor-form textarea { min-height:84px; padding:10px 13px; }
+.sp-top .sponsor-form .survey-status:empty { display:none; }
 .sp .sponsor-form { margin-top:0; background:#0b0d12; border:2px solid var(--a); --blue:var(--a); box-shadow:none; }
 .sp .sponsor-form legend, .sp-booking h3 { font:italic 800 2.1rem/1 "Barlow Condensed","Oswald",sans-serif; letter-spacing:0; text-transform:uppercase; }
 .sp .sponsor-form .survey-field label { text-transform:none; letter-spacing:0; font-size:1rem; }
@@ -121,6 +142,13 @@
 }
 @media (min-width:920px) {
   .sp-sec { padding:96px 0; }
+  .sp-sec.sp-top { padding:32px 0 40px; }
+  .sp-book { grid-template-columns:1fr 1.12fr 2.2fr; grid-template-rows:auto 1fr; gap:0 24px;
+    grid-template-areas:"head head form" "steps photo form"; align-items:start; }
+  .sp-book-head { padding-bottom:0; }
+  .sp-book-photo { margin:10px 0 0; }
+  .sp .sp-top h1 { font-size:clamp(3.2rem,5.4vw,4.5rem); }
+  .sp-top .sponsor-form { padding:22px 26px; }
   .sp-hero { padding:56px 0 0; }
   .sp-split { grid-template-columns:1fr 1fr; gap:48px; }
   .sp-hero .sp-split { grid-template-columns:1.05fr 1fr; align-items:end; }
@@ -128,9 +156,16 @@
   .sp-taken { grid-template-columns:1.2fr 1fr; gap:56px; }
   .sp-levels { grid-template-columns:repeat(3,1fr); }
 }
-@media (max-width:919px) { .sp-book-photo { display:none; } .sp-levels { max-width:560px; margin-left:auto; margin-right:auto; } }
+@media (max-width:919px) { .sp-levels { max-width:560px; margin-left:auto; margin-right:auto; } }
 @media (max-width:480px) { .sp-actions .btn { width:100%; } }
 .sp .sponsor-form dd { color:#fff; font:400 1rem/1.5 "Inter",sans-serif; }
 .sp .survey-review .survey-help { margin-top:14px; }
-#book, .sp-booking h3 { scroll-margin-top:96px; }
+#book, .sp-booking { scroll-margin-top:96px; }
 @media (max-width:480px) { .sp-reach dd { font-size:1.75rem; } .sp-level h3 { font-size:1.7rem; } }
+@media (max-width:919px) { .sp-top .sp-eyebrow { display:none; } }
+.sp-top #sp-challenge-help { display:none; }
+@media (min-width:1080px) {
+  .sp-top fieldset:first-of-type:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; column-gap:14px; }
+  .sp-top fieldset:first-of-type .survey-field:last-of-type { grid-column:1/-1; }
+}
+@media (max-width:480px) { .sp-top .sponsor-form legend { font-size:1.55rem; } .sp-top .sp-direction { font-size:.97rem; } }
