@@ -1,0 +1,47 @@
+/* Sponsor booking form; colors and typography inherit the Patrick Carr Show theme. */
+.sponsor-form { margin-top:22px; padding:28px 26px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:0 26px 60px -18px rgba(0,0,0,.72), 0 0 55px -12px rgba(47,123,240,.18); }
+.sponsor-form [hidden] { display:none !important; }
+.sponsor-form .survey-progress-copy { color:var(--muted); font-size:.76rem; text-transform:uppercase; letter-spacing:1.5px; font-weight:600; margin-bottom:9px; }
+.sponsor-form progress { display:block; width:100%; height:5px; margin-bottom:22px; border:none; border-radius:20px; background:var(--border); accent-color:var(--blue); }
+.sponsor-form progress::-webkit-progress-bar { background:var(--border); border-radius:20px; }
+.sponsor-form progress::-webkit-progress-value { background:var(--blue); border-radius:20px; }
+.sponsor-form progress::-moz-progress-bar { background:var(--blue); border-radius:20px; }
+.sponsor-form fieldset { border:0; min-width:0; }
+.sponsor-form legend { font-family:"Oswald",sans-serif; font-size:1.5rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; line-height:1.15; margin-bottom:20px; text-shadow:0 2px 6px rgba(0,0,0,.5); }
+.sponsor-form .survey-field { display:grid; gap:8px; margin-bottom:20px; }
+.sponsor-form fieldset[data-survey-step] .survey-field:last-of-type { margin-bottom:4px; }
+.sponsor-form .survey-field label, .sponsor-form .survey-choice-title { font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:1px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.55); }
+.sponsor-form .survey-optional, .sponsor-form .survey-help { color:var(--muted); font-size:.78rem; font-weight:400; text-transform:none; letter-spacing:0; text-shadow:none; }
+.sponsor-form input:not([type="checkbox"]):not([type="radio"]), .sponsor-form select, .sponsor-form textarea { width:100%; min-height:52px; padding:14px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; font:inherit; font-size:.95rem; box-shadow:inset 0 1px 3px rgba(0,0,0,.35); transition:border-color .15s ease, box-shadow .15s ease; }
+.sponsor-form input:not([type="checkbox"]):not([type="radio"]):focus, .sponsor-form select:focus, .sponsor-form textarea:focus { border-color:var(--blue); box-shadow:inset 0 1px 3px rgba(0,0,0,.35), 0 0 0 3px rgba(47,123,240,.18); }
+.sponsor-form textarea { min-height:130px; resize:vertical; }
+.sponsor-form input::placeholder, .sponsor-form textarea::placeholder { color:var(--muted); opacity:1; }
+.sponsor-form :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+.sponsor-form [aria-invalid="true"] { border-color:var(--red) !important; }
+.sponsor-form .survey-field-error { color:#ff9b9b; font-size:.85rem; }
+.sponsor-form .survey-error { margin-bottom:18px; padding:12px 14px; border-left:3px solid var(--red); background:var(--bg); color:#ffb8b8; font-size:.93rem; }
+.sponsor-form .survey-error a { font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.sponsor-form .survey-choice-group { margin-bottom:18px; }
+.sponsor-form .survey-choice-title { margin-bottom:8px; }
+.sponsor-form .survey-choices { display:grid; gap:9px; }
+.sponsor-form .survey-choice { display:flex; gap:10px; align-items:flex-start; padding:12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:.93rem; }
+.sponsor-form .survey-choice:has(input:checked) { border-color:var(--blue); background:var(--surface-2); }
+.sponsor-form input[type="radio"], .sponsor-form input[type="checkbox"] { width:18px; height:18px; flex:0 0 18px; margin-top:4px; accent-color:var(--blue); }
+.sponsor-form .survey-consent { display:flex; align-items:flex-start; gap:10px; margin:16px 0; color:var(--muted); font-size:.78rem; line-height:1.65; cursor:pointer; }
+.sponsor-form .survey-policies { color:var(--muted); font-size:.8rem; margin:12px 0 20px; }
+.sponsor-form .survey-policies a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+.sponsor-form .survey-review { margin:18px 0; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--bg); }
+.sponsor-form .survey-review h3 { font-size:.95rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+.sponsor-form .survey-review dl { display:grid; gap:12px; }
+.sponsor-form .survey-review dt { color:var(--muted); font-size:.76rem; }
+.sponsor-form .survey-review dd { font-size:.88rem; overflow-wrap:anywhere; white-space:pre-wrap; }
+.sponsor-form .survey-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; }
+.sponsor-form .survey-actions .btn { padding:12px 20px; }
+.sponsor-form .survey-actions [data-survey-next], .sponsor-form .survey-actions [type="submit"] { margin-left:auto; }
+.sponsor-form button:disabled { cursor:wait; opacity:.65; }
+.sponsor-form .survey-guarantee { display:flex; align-items:center; gap:8px; margin-top:14px; color:var(--green); font-family:"Oswald",sans-serif; text-transform:uppercase; letter-spacing:.5px; font-weight:700; font-size:.82rem; }
+.sponsor-form .survey-guarantee svg { flex:0 0 auto; width:18px; height:18px; }
+.sponsor-form .survey-status { color:var(--muted); font-size:.87rem; margin-top:14px; }
+.sponsor-form .survey-result h3 { font-size:1.5rem; margin-bottom:12px; }
+.sponsor-form .survey-result p { color:var(--muted); margin-bottom:16px; }
+@media (max-width:480px) { .sponsor-form { padding:18px; } .sponsor-form .survey-actions .btn { padding:12px 16px; font-size:.88rem; } }
