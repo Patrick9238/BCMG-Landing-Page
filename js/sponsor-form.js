@@ -304,11 +304,9 @@
     });
 
     // "Ask about" buttons on each level note which one the person came from.
-    var levelNote = document.querySelector("[data-level-note]");
     Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (link) {
       link.addEventListener("click", function () {
         state.level = (config.levels || {})[link.getAttribute("data-level")] || "";
-        if (levelNote && state.level) { levelNote.textContent = "Asking about: " + state.level; levelNote.hidden = false; }
       });
     });
 

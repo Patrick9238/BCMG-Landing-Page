@@ -126,7 +126,6 @@
 .sp .sponsor-form input, .sp .sponsor-form textarea { font-size:1rem !important; }
 .sp .sponsor-form .survey-review dt, .sp .sponsor-form .survey-help, .sp .sponsor-form .survey-optional { font-size:.88rem; }
 .sp .sponsor-form .survey-review dd { font-size:1rem; }
-.sp-level-note { color:var(--a); font-weight:700; margin-bottom:14px; }
 .sp-booking p { color:#d9dce1; margin:12px 0 18px; }
 .sp-booking h3:focus, .sp .sponsor-form legend:focus { outline:none; }
 #sponsor-cal { min-height:580px; overflow:hidden; border-radius:12px; }
@@ -165,10 +164,6 @@
 @media (max-width:480px) { .sp-reach dd { font-size:1.75rem; } .sp-level h3 { font-size:1.7rem; } }
 @media (max-width:919px) { .sp-top .sp-eyebrow { display:none; } }
 .sp-top #sp-challenge-help { display:none; }
-@media (min-width:1080px) {
-  .sp-top fieldset:first-of-type:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; column-gap:14px; }
-  .sp-top fieldset:first-of-type .survey-field:last-of-type { grid-column:1/-1; }
-}
 @media (max-width:480px) { .sp-top .sponsor-form legend { font-size:1.55rem; } .sp-top .sp-direction { font-size:.97rem; } }
 /* Phones: every section uses the same headline size and spacing as the top one */
 @media (max-width:599px) {
@@ -182,4 +177,10 @@
   .sp-stats > div { padding:14px 10px; }
   .sp-stats dt { font-size:.95rem; }
   .sp-top .sp-steps { margin-top:28px; }
+}
+/* Short laptop screens: keep the whole first step, button included, in view */
+@media (min-width:920px) and (max-height:760px) {
+  .sp-sec.sp-top { padding-top:20px; }
+  .sp-top .sponsor-form { padding-top:16px; }
+  .sp-top .sponsor-form textarea { min-height:70px; height:70px; }
 }
