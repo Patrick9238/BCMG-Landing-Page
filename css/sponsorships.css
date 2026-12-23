@@ -184,3 +184,5 @@
   .sp-top .sponsor-form { padding-top:16px; }
   .sp-top .sponsor-form textarea { min-height:70px; height:70px; }
 }
+/* Narrow phones: keep the question on one line */
+@media (max-width:380px) { .sp .sp-top .sponsor-form .survey-field label { font-size:clamp(.78rem,4.1vw,1rem); } }
