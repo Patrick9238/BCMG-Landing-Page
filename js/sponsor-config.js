@@ -18,7 +18,7 @@
     /* The levels the "Ask about" buttons can pass along with a lead. */
     levels: {
       spokesperson: "The Spokesperson ($5,000 a month)",
-      regular: "The Regular ($3,500 a month)",
+      headliner: "The Headliner ($3,500 a month)",
       supporter: "The Supporter ($1,500 a month)"
     },
     liveSubmissionsEnabled: true,
