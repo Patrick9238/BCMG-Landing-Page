@@ -100,16 +100,14 @@ python3 -m http.server 8000
 Upload these files to your host and point the domain at it. On Netlify/Vercel you can drag-and-drop
 the folder or connect this Git repo, then add the custom domain `thepatrickcarrshow.com`.
 
-## Custom BCMG marketing survey
+## Sponsorships page
 
-The five-step survey on `blue-collar-media-group.html` posts JSON directly to the BCMG OG GHL
-inbound webhook. GHL saves the mapped answers and sends Patrick's internal notification. A
-successful submission opens the inquiry calendar when the declared monthly budget is at least
-$3,000; lower and unsure budgets are saved for review.
+`sponsorships.html` (live at `/sponsorships`) is the 2027 sponsorship offer. The form posts to the
+GHL inbound webhook, which saves the contact and notifies Patrick, then the Cal.com calendar opens
+on the same page. After booking, people land on `sponsorships-thank-you.html`. The webhook, calendar
+link and level names are in `js/sponsor-config.js`; the form logic is in `js/sponsor-form.js`.
 
-Business website is optional and accepts addresses with or without a scheme. Both SMS consent
-choices are separate and optional. Browser autofill and immediate submissions are accepted;
-the survey has no hidden spam field or minimum completion time. A failed or uncertain webhook
-response never automatically resends the answers. Live settings are in `js/bcmg-survey-config.js`; no separate server or
-database is needed. Local pages use the same live connection. Automated submission tests use
-mock requests and can be run with `node --test verification/bcmg-survey-behavior.test.cjs`.
+The form always moves on to the calendar, even if the webhook fails, so a sponsor can still book.
+Local pages use the same live webhook, so block `services.leadconnectorhq.com` when testing.
+
+`blue-collar-media-group.html`, `apply-thank-you.html` and `bcmg-thanks.html` only redirect old links.

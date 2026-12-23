@@ -1,4 +1,4 @@
-/* Rebuilt offer: multi-step form -> Patrick's GHL webhook, then an on-page Cal.com booking.
+/* Sponsorships: multi-step form -> Patrick's GHL webhook, then an on-page Cal.com booking.
    Goal: never dead-end a prospect. We send the lead to GHL (best effort), then always
    take them to the booking step, because the booked call is the real conversion and
    Cal.com captures their details independently. No contact data is stored in the browser. */
@@ -6,11 +6,11 @@
   "use strict";
   if (!win || !win.document) return;
 
-  var VERSION = "rebuilt-v1";
+  var VERSION = "sponsor-v1";
 
   function submissionId(cryptoApi) {
     if (cryptoApi && typeof cryptoApi.randomUUID === "function") return cryptoApi.randomUUID();
-    return "rebuilt-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+    return "sponsor-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
   }
 
   function normalizePhone(value) {
@@ -65,13 +65,10 @@
       started_at: state.startedAt,
       submitted_at: new Date().toISOString(),
       offer_name: config.offerName,
-      offer_price: config.offerPrice,
-      offer_regular_price: config.offerRegularPrice,
-      offer_deadline: config.offerDeadline,
-      offer_acknowledged: clean.offer_acknowledgment === true,
+      sponsorship_level: state.level || "Not picked yet",
       lead_source: config.leadSource,
       meta_event: "Lead",
-      meta_event_id: "rebuilt-" + state.submissionId,
+      meta_event_id: "sponsor-" + state.submissionId,
       page_url: win.location.href
     });
   }
@@ -124,7 +121,7 @@
   function openBooking(config, payload, target) {
     var Cal = loadCal();
     Cal("init", { origin: config.calOrigin });
-    Cal("ui", { theme: "dark", hideEventTypeDetails: false, styles: { branding: { brandColor: config.brandColor } } });
+    Cal("ui", { theme: "dark", hideEventTypeDetails: true, styles: { branding: { brandColor: config.brandColor } } });
     Cal("inline", {
       elementOrSelector: target,
       calLink: config.calLink,
@@ -133,7 +130,7 @@
         name: payload.full_name,
         email: payload.email,
         notes: "Company: " + payload.company_name + (payload.website ? " (" + payload.website + ")" : "") +
-          "\nPhone: " + payload.phone + "\nBiggest challenge: " + payload.marketing_challenge
+          "\nPhone: " + payload.phone + "\nSponsorship level: " + payload.sponsorship_level + "\nWants from the show: " + payload.marketing_challenge
       }
     });
     // The real conversion: fire Meta "Schedule" when they actually book the call.
@@ -143,8 +140,11 @@
     Cal("on", {
       action: "bookingSuccessful",
       callback: function () {
-        if (scheduled || typeof win.fbq !== "function") return;
+        if (scheduled) return;
         scheduled = true;
+        // Give the pixel a moment to send, then show the sponsor thank-you page.
+        if (config.thankYouUrl) win.setTimeout(function () { win.location.assign(config.thankYouUrl); }, 1500);
+        if (typeof win.fbq !== "function") return;
         try {
           if (config.metaPixelId) {
             win.fbq("init", config.metaPixelId, {
@@ -154,7 +154,7 @@
               ln: payload.last_name
             });
           }
-          win.fbq("track", "Schedule", { content_name: "Rebuilt Consultation Booked" }, { eventID: "rebuilt-booking-" + payload.submission_id });
+          win.fbq("track", "Schedule", { content_name: "Sponsorship Call Booked" }, { eventID: "sponsor-booking-" + payload.submission_id });
         } catch (_) {}
       }
     });
@@ -162,9 +162,9 @@
 
   function init() {
     var document = win.document;
-    var form = document.getElementById("rebuilt-form");
+    var form = document.getElementById("sponsor-form");
     if (!form) return;
-    var config = win.REBUILT_CONFIG || {};
+    var config = win.SPONSOR_CONFIG || {};
     var steps = Array.prototype.slice.call(form.querySelectorAll("[data-survey-step]"));
     var back = form.querySelector("[data-survey-back]");
     var next = form.querySelector("[data-survey-next]");
@@ -174,7 +174,7 @@
     var progress = form.querySelector("progress");
     var progressCopy = form.querySelector("[data-survey-progress]");
     var actions = form.querySelector(".survey-actions");
-    var booking = document.getElementById("rebuilt-booking");
+    var booking = document.getElementById("sponsor-booking");
     var state = { step: 0, busy: false, done: false, submissionId: submissionId(win.crypto), startedAt: new Date().toISOString() };
 
     function clearErrors() {
@@ -208,7 +208,7 @@
       var review = form.querySelector("[data-survey-review]");
       if (!review) return;
       review.textContent = "";
-      [["Business", "company_name"], ["Website", "website"], ["Biggest challenge", "marketing_challenge"], ["Name", null], ["Email", "email"], ["Phone", "phone"]].forEach(function (entry) {
+      [["Business", "company_name"], ["Website", "website"], ["What you want from the show", "marketing_challenge"], ["Name", null], ["Email", "email"], ["Phone", "phone"]].forEach(function (entry) {
         var dt = document.createElement("dt");
         var dd = document.createElement("dd");
         dt.textContent = entry[0];
@@ -238,20 +238,18 @@
       form.setAttribute("aria-busy", String(busy));
       back.disabled = busy; next.disabled = busy; submit.disabled = busy;
       submit.textContent = busy ? "One moment…" : "Submit and pick my time";
-      status.textContent = busy ? "Locking in your spot. Please keep this page open." : "";
+      status.textContent = busy ? "Sending your answers. Please keep this page open." : "";
     }
 
     function finish(payload) {
       state.done = true;
       steps.forEach(function (s) { s.hidden = true; s.disabled = true; });
       actions.hidden = true;
-      var guarantee = form.querySelector("[data-survey-guarantee]");
-      if (guarantee) guarantee.hidden = true;
       if (progress) progress.hidden = true;
       if (progressCopy) progressCopy.hidden = true;
       status.textContent = "";
       booking.hidden = false;
-      openBooking(config, payload, "#rebuilt-cal");
+      openBooking(config, payload, "#sponsor-cal");
       var heading = booking.querySelector("[data-booking-heading]");
       if (heading) { heading.focus(); heading.scrollIntoView({ behavior: "smooth", block: "start" }); }
     }
@@ -296,11 +294,20 @@
               ln: payload.last_name
             });
           }
-          win.fbq("track", "Lead", { content_name: "Rebuilt Offer" }, { eventID: payload.meta_event_id });
+          win.fbq("track", "Lead", { content_name: "Sponsorship Inquiry" }, { eventID: payload.meta_event_id });
         } catch (_) {}
       }
       setBusy(false);
       finish(payload);
+    });
+
+    // "Ask about" buttons on each level note which one the person came from.
+    var levelNote = document.querySelector("[data-level-note]");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (link) {
+      link.addEventListener("click", function () {
+        state.level = (config.levels || {})[link.getAttribute("data-level")] || "";
+        if (levelNote && state.level) { levelNote.textContent = "Asking about: " + state.level; levelNote.hidden = false; }
+      });
     });
 
     showStep(0, false);

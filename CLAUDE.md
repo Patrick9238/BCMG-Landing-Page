@@ -34,6 +34,7 @@ Brand and content rules for this site. **Read before changing logos, photos, or 
 | `patrick-presenting.png` | Patrick gesturing (transparent cutout) | Spare — available for future use |
 | `patrick-profile.png` | Arms-crossed headshot (black bg) | Spare |
 | `patrick-profile-black.png` | Headshot, black bg | Spare |
+| `sponsor-patrick-*.webp` | Patrick in the Fix Orlando hat, cropped from the show ads | Sponsorships pages |
 | `show-thumbnail.png` | Pre-made blue thumbnail graphic | Not used (has its own background) |
 
 Source of truth for the originals: Google Drive → shared "Pictures" folder
@@ -43,5 +44,6 @@ Source of truth for the originals: Google Drive → shared "Pictures" folder
 
 - **Go-live settings** (links, email, YouTube, payments): `js/config.js`
 - **Content** (tiers, products, businesses): `js/data.js`
+- **Sponsorships offer**: `sponsorships.html`, `css/sponsorships.css`, `js/sponsor-config.js` (webhook + calendar)
 - **Shared behavior** (nav, YouTube embed, tiers, footer/socials): `js/main.js`
 - See `README.md` for full setup/deploy instructions.
