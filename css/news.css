@@ -1,0 +1,23 @@
+/* Florida News: index list and article pages */
+.news-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .92rem; }
+.news-meta a { color: var(--gold); font-weight: 600; }
+
+.news-list { list-style: none; max-width: 820px; margin: 0 auto; padding: 12px 0 64px; }
+.news-list li + li { border-top: 1px solid var(--border); }
+.news-list a { display: block; padding: 30px 0; }
+.news-list h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); line-height: 1.2; margin: 10px 0; text-transform: none; letter-spacing: 0; }
+.news-list a:hover h2, .news-list a:focus-visible h2 { color: var(--gold); }
+.news-list h2 + p { color: var(--muted); }
+
+.news-article { max-width: 804px; padding-top: 44px; padding-bottom: 56px; }
+.news-article h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.16; margin: 16px 0; text-transform: none; letter-spacing: 0; text-wrap: balance; }
+.news-summary { color: var(--muted); font-size: 1.15rem; margin-bottom: 28px; }
+.news-video { aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.news-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.news-video-note { color: var(--muted); font-size: .9rem; margin: 10px 0 34px; }
+.news-body { font-size: 1.1rem; line-height: 1.75; }
+.news-body p { margin-bottom: 1.2em; }
+.news-body h2 { font-size: 1.5rem; margin: 1.7em 0 .6em; text-transform: none; letter-spacing: 0; }
+.news-body a, .news-foot a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.news-body blockquote { margin: 1.6em 0; font-family: "Oswald", sans-serif; font-size: 1.5rem; line-height: 1.4; }
+.news-foot { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 22px; color: var(--muted); font-size: .95rem; }

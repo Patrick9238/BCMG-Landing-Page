@@ -47,5 +47,16 @@ Source of truth for the originals: Google Drive → shared "Pictures" folder
 - **Content** (tiers, products, businesses): `js/data.js`
 - **Sponsorships offer**: `sponsorships.html`, `css/sponsorships.css`, `js/sponsor-config.js` (webhook + calendar)
 - **Sponsorship packet PDF**: `sponsorship-packet.pdf` (one copy; the DM reply and the Sponsorships page both use it)
+- **Florida News articles**: write `news/src/YYYY-MM-DD-slug.md`, then run `python3 tools/build_news.py`. It writes
+  `news/<slug>.html` and `florida-news.html`; never edit those by hand. Patrick approves every article before it goes live.
 - **Shared behavior** (nav, YouTube embed, tiers, footer/socials): `js/main.js`
 - See `README.md` for full setup/deploy instructions.
+
+## Writing a Florida News article
+
+- At least 500 words, third person, with a "Patrick's take" section that quotes Patrick from the episode.
+- Quote Patrick only from the episode transcript. Fix caption misspellings and drop filler words, nothing else.
+- Check names, dates and claims against published reports, and link them. The script can be wrong, and lines the
+  show paraphrases on someone's behalf are not quotes.
+- An arrest, charge or lawsuit is an allegation: say who alleges it, give the other side, and say if nobody has replied.
+- `start` is the second in the full replay where the segment begins.
