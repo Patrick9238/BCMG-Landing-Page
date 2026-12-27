@@ -4,7 +4,8 @@
     python3 tools/build_news.py
 
 Each news/src/YYYY-MM-DD-slug.md starts with "key: value" lines (title, date,
-summary, topic, place, video, start), then a line of ---, then the article.
+summary, topic, place, video), then a line of ---, then the article. Add start
+(seconds) only when the video is a full episode rather than a clip.
 The body supports paragraphs, "## " headings, "> " pull quotes and [links](url).
 Writes news/<slug>.html for every article, and florida-news.html as the index.
 """
@@ -16,7 +17,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://thepatrickcarrshow.com"
-REQUIRED = ("title", "date", "summary", "topic", "place", "video", "start")
+REQUIRED = ("title", "date", "summary", "topic", "place", "video")
 
 
 def load(path):
@@ -105,7 +106,12 @@ def page(root, title, description, url, main, extra_head="", og_type="website"):
 
 def article_page(a):
     url = f"{SITE}/news/{a['slug']}.html"
-    minutes, seconds = divmod(int(a["start"]), 60)
+    start = int(a.get("start", 0))
+    video_url = f"https://www.youtube-nocookie.com/embed/{a['video']}"
+    video_note = f"From The Patrick Carr Show, {a['nice_date']}."
+    if start:
+        video_url += f"?start={start}"
+        video_note = f"Watch the segment from {a['nice_date']}. It starts at {start // 60}:{start % 60:02d}."
     data = json.dumps({
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -122,9 +128,9 @@ def article_page(a):
       <h1>{html.escape(a['title'])}</h1>
       <p class="news-summary">{html.escape(a['summary'])}</p>
       <div class="news-video">
-        <iframe src="https://www.youtube-nocookie.com/embed/{a['video']}?start={a['start']}" title="Watch this story on The Patrick Carr Show" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <iframe src="{video_url}" title="Watch this story on The Patrick Carr Show" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
       </div>
-      <p class="news-video-note">Watch the segment from {a['nice_date']}. It starts at {minutes}:{seconds:02d}.</p>
+      <p class="news-video-note">{video_note}</p>
       <div class="news-body">
         {render_body(a['body'])}
       </div>

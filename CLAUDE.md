@@ -54,9 +54,20 @@ Source of truth for the originals: Google Drive → shared "Pictures" folder
 
 ## Writing a Florida News article
 
-- At least 500 words, third person, with a "Patrick's take" section that quotes Patrick from the episode.
-- Quote Patrick only from the episode transcript. Fix caption misspellings and drop filler words, nothing else.
-- Check names, dates and claims against published reports, and link them. The script can be wrong, and lines the
+Each clip Patrick pulls from the show gets one article. Patrick chooses the clips; the work starts when Patrick
+says they are up on YouTube (uploaded as Private).
+
+1. Read the clip's transcript on YouTube for Patrick's quotes and opinions.
+2. Check names and facts against that day's script (Google Drive, "Podcast Topics", folder by show date) and
+   published reports. The script can be wrong.
+3. Send Patrick one package per clip: title, description, thumbnail and article. Nothing goes public before approval.
+4. After approval, the clip goes public and the article goes live with the clip at the top. Each links to the other.
+
+Rules for the text:
+
+- At least 500 words, third person, with a "Patrick's take" section that quotes Patrick from the clip.
+- Quote Patrick only from the transcript. Fix caption misspellings and drop filler words, nothing else. Lines the
   show paraphrases on someone's behalf are not quotes.
+- Link the published reports the facts come from.
 - An arrest, charge or lawsuit is an allegation: say who alleges it, give the other side, and say if nobody has replied.
-- `start` is the second in the full replay where the segment begins.
+- `video` is the clip's YouTube ID. Add `start` (in seconds) only when embedding a full episode instead of a clip.
