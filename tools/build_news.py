@@ -7,7 +7,8 @@ Each news/src/YYYY-MM-DD-slug.md starts with "key: value" lines (title, date,
 summary, topic, place, video), then a line of ---, then the article. Add start
 (seconds) only when the video is a full episode rather than a clip. Add image (a file
 in assets/img/news/, normally the clip thumbnail) for social previews, and credit when
-that image needs a photo credit.
+that image needs a photo credit. Add recorded (YYYY-MM-DD) when the episode aired on a
+different day than the article's date, which is the day it goes live.
 The body supports paragraphs, "## " headings, "> " pull quotes and [links](url).
 Writes news/<slug>.html for every article, and florida-news.html as the index.
 """
@@ -32,6 +33,8 @@ def load(path):
     article["slug"] = path.stem[11:]
     day = datetime.date.fromisoformat(article["date"])
     article["nice_date"] = f"{day:%B} {day.day}, {day.year}"
+    aired = datetime.date.fromisoformat(article.get("recorded", article["date"]))
+    article["nice_aired"] = f"{aired:%B} {aired.day}, {aired.year}"
     return article
 
 
@@ -111,10 +114,10 @@ def article_page(a):
     url = f"{SITE}/news/{a['slug']}.html"
     start = int(a.get("start", 0))
     video_url = f"https://www.youtube-nocookie.com/embed/{a['video']}"
-    video_note = f"From The Patrick Carr Show, {a['nice_date']}."
+    video_note = f"From The Patrick Carr Show, {a['nice_aired']}."
     if start:
         video_url += f"?start={start}"
-        video_note = f"Watch the segment from {a['nice_date']}. It starts at {start // 60}:{start % 60:02d}."
+        video_note = f"Watch the segment from {a['nice_aired']}. It starts at {start // 60}:{start % 60:02d}."
     image = f"news/{a['image']}" if "image" in a else "logo-neon-black.png"
     credit = f"\n      <p class=\"news-foot\">{inline(a['credit'])}</p>" if "credit" in a else ""
     data = json.dumps({
