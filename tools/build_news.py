@@ -5,7 +5,9 @@
 
 Each news/src/YYYY-MM-DD-slug.md starts with "key: value" lines (title, date,
 summary, topic, place, video), then a line of ---, then the article. Add start
-(seconds) only when the video is a full episode rather than a clip.
+(seconds) only when the video is a full episode rather than a clip. Add image (a file
+in assets/img/news/, normally the clip thumbnail) for social previews, and credit when
+that image needs a photo credit.
 The body supports paragraphs, "## " headings, "> " pull quotes and [links](url).
 Writes news/<slug>.html for every article, and florida-news.html as the index.
 """
@@ -55,7 +57,8 @@ def render_body(text):
     return "\n        ".join(out)
 
 
-def page(root, title, description, url, main, extra_head="", og_type="website"):
+def page(root, title, description, url, main, extra_head="", og_type="website",
+         image="logo-neon-black.png"):
     """Wrap a page in the site's own header and footer, taken from contact.html."""
     shell = (ROOT / "contact.html").read_text(encoding="utf-8")
     header = re.search(r'<header class="site-header">.*?</header>', shell, re.S).group(0)
@@ -79,7 +82,7 @@ def page(root, title, description, url, main, extra_head="", og_type="website"):
   <link rel="canonical" href="{url}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{SITE}/assets/img/logo-neon-black.png">
+  <meta property="og:image" content="{SITE}/assets/img/{image}">
   <meta property="og:url" content="{url}">
   <meta property="og:type" content="{og_type}">
   <link rel="icon" href="{root}assets/img/logo-neon.png" type="image/png">
@@ -112,11 +115,14 @@ def article_page(a):
     if start:
         video_url += f"?start={start}"
         video_note = f"Watch the segment from {a['nice_date']}. It starts at {start // 60}:{start % 60:02d}."
+    image = f"news/{a['image']}" if "image" in a else "logo-neon-black.png"
+    credit = f"\n      <p class=\"news-foot\">{inline(a['credit'])}</p>" if "credit" in a else ""
     data = json.dumps({
         "@context": "https://schema.org",
         "@type": "NewsArticle",
         "headline": a["title"],
         "description": a["summary"],
+        "image": f"{SITE}/assets/img/{image}",
         "datePublished": a["date"],
         "mainEntityOfPage": url,
         "author": {"@type": "Organization", "name": "The Patrick Carr Show", "url": SITE},
@@ -134,11 +140,11 @@ def article_page(a):
       <div class="news-body">
         {render_body(a['body'])}
       </div>
-      <p class="news-foot">Adapted from The Patrick Carr Show. Have a tip or a correction? <a href="../story.html">Send it to us</a>.</p>
+      <p class="news-foot">Adapted from The Patrick Carr Show. Have a tip or a correction? <a href="../story.html">Send it to us</a>.</p>{credit}
     </article>
   </main>"""
     ld = f'\n  <script type="application/ld+json">{data}</script>'
-    return page("../", a["title"], a["summary"], url, main, ld, "article")
+    return page("../", a["title"], a["summary"], url, main, ld, "article", image)
 
 
 def index_page(articles):

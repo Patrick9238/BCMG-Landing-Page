@@ -3,8 +3,8 @@ date: 2026-12-23
 summary: A Lake County man sent profane emails to Eustis commissioners over a community center sale. The police chief wrote back, and a First Amendment lawsuit followed.
 topic: Free speech
 place: Eustis
-video: GfBWvCA5Cb0
-start: 2598
+video: Ksrf_bspkNo
+image: eustis-police-chief-lawsuit.jpg
 ---
 A Lake County man is suing the Eustis police chief in federal court, saying the chief threatened him with criminal charges for sending angry emails to city commissioners.
 
@@ -38,19 +38,19 @@ Insulting a politician is protected speech. A true threat is not. The U.S. Supre
 
 ## Patrick’s take
 
-Patrick Carr covered the case on the Dec. 23 episode of The Patrick Carr Show, and he did not sit on the fence.
+Patrick Carr covered the case on the Dec. 23 episode of The Patrick Carr Show and did not sit on the fence.
 
-“From the emails that I have seen, there are no threats,” he said, adding that he was open to being wrong. “He does use explicit language. He does call them a bunch of bad names.”
+“From the emails that I have seen, there are no threats,” Carr said, while allowing for the chance of being wrong. “He does use explicit language. He does call them a bunch of bad names.”
 
-For Patrick, that settles it. “I don’t care how nasty his emails were,” he said. “If the criticism was warranted or not warranted, he is protected under our constitution to say these things.”
+For Carr, that settles it. “I don’t care how nasty his emails were,” Carr said. “If the criticism was warranted or not warranted, he is protected under our constitution to say these things.”
 
-He believes the chief “responded emotionally and made a mistake,” and that the badge makes the words heavier.
+Carr believes the chief “responded emotionally and made a mistake,” and that the badge makes the words heavier.
 
 > “You are the police chief. You cannot respond that we’re coming after you to make threats against citizens. It’s unacceptable.”
 
-He also asked what a resident is supposed to think after reading an email like that. “You’re sending officers to their door? You’re getting a warrant? You’re arresting them?”
+Carr also asked what a resident is supposed to think after reading an email like that. “You’re sending officers to their door? You’re getting a warrant? You’re arresting them?”
 
-Patrick is rooting for the lawsuit, and he offered some advice that works for police chiefs and everyone else: “Before you press that send button, take your time, read the email back.”
+Carr is rooting for the lawsuit, and offered some advice that works for police chiefs and everyone else: “Before you press that send button, take your time, read the email back.”
 
 ## What happens next
 
